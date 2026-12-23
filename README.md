@@ -1,8 +1,6 @@
 # ir_project
 # Wikipedia Search Engine
 
-Final project in Information Retrieval (372-1-4406), Ben-Gurion University, winter 2026-2027.
-
 This is a search engine for all of English Wikipedia (6,348,910 articles). It gets a query and returns the most relevant articles, using the text of the articles, their titles, the anchor text of links, PageRank and page views.
 
 ## How it works
