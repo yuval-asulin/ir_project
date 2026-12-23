@@ -16,7 +16,7 @@ The project has two parts:
 |---|---|
 | `search_frontend.py` | The search engine. A Flask app with six methods (see below) |
 | `inverted_index_gcp.py` | Staff code. The `InvertedIndex` class, for writing and reading an index |
-| `ir_project_index_cluster_v2.ipynb` | Builds all the indexes with Spark, on a Dataproc cluster |
+| `ir_project_index_cluster.ipynb` | Builds all the indexes with Spark, on a Dataproc cluster |
 | `ir_project_dev.ipynb` | Development and experiments: first on one Wikipedia file, and then on all of Wikipedia |
 | `queries_train.json` | Staff file. 30 queries with their relevant articles, for evaluation |
 
@@ -64,7 +64,9 @@ All the files are in our Google Storage bucket:
 
 **Body search** (`score_body`). Every word gets a tf-idf weight. We calculate the norm of every article before (when we build the indexes), so a search only has to divide by it.
 
-**Combined search** (`get_scores`, `combine_scores`). Takes the best 1000 articles from the title, anchor and body searches, and adds up their scores with PageRank and page views. Every score has a weight. We chose the weights with 3-fold cross validation on the training queries.
+**Combined search** (`search_results`). Takes the best 1000 articles from the title, anchor and body searches, and adds up their scores with PageRank and page views. Every score has a weight. We chose the weights with 3-fold cross validation on the training queries.
+
+**Making it faster** (`read_postings`, `best_places`). At first we went over the articles of every word in a loop, and it was slow. Now every article has a fixed place in numpy arrays, so we read the whole list of a word at once and calculate the scores of all its articles together. The results have the same quality in both versions.
 
 ## Results
 
@@ -81,6 +83,6 @@ Quality is the harmonic mean of Precision@5 and F1@30.
 
 ## How to run
 
-**Build the indexes:** open `ir_project_index_cluster_v2.ipynb` with a PySpark kernel on a Dataproc cluster, upload `inverted_index_gcp.py` to `/home/dataproc`, change `DATA_PATH` and `BUCKET` in the first cell and run all the cells. It took us about 2 hours on a cluster with one master and two workers.
+**Build the indexes:** open `ir_project_index_cluster.ipynb` with a PySpark kernel on a Dataproc cluster, upload `inverted_index_gcp.py` to `/home/dataproc`, change `DATA_PATH` and `BUCKET` in the first cell and run all the cells. It took us about 2 hours on a cluster with one master and two workers.
 
 **Run the engine:** TODO
