@@ -85,4 +85,10 @@ Quality is the harmonic mean of Precision@5 and F1@30.
 
 **Build the indexes:** open `ir_project_index_cluster.ipynb` with a PySpark kernel on a Dataproc cluster, upload `inverted_index_gcp.py` to `/home/dataproc`, change `DATA_PATH` and `BUCKET` in the first cell and run all the cells. It took us about 2 hours on a cluster with one master and two workers.
 
-**Run the engine:** TODO
+**Run the engine:** on a server with at least 16GB of memory (we used `e2-highmem-2`), put `search_frontend.py` and `inverted_index_gcp.py` in one folder, together with these files from the bucket: the three index folders, `id2title.pkl`, `doc_info.pkl`, `pageviews-202108-user.pkl` and the PageRank file as `pr.csv.gz`. Then run:
+
+```
+nohup python -c "import search_frontend; search_frontend.run(host='0.0.0.0', port=8080, debug=False)" > frontend.log 2>&1 &
+```
+
+Loading everything into memory takes a few minutes. The average time of `/search` on the training queries is 0.53 seconds.
