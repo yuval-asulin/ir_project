@@ -75,7 +75,7 @@ Average on the 30 training queries, on all of Wikipedia:
 | Anchor only | 0.080 | 0.167 |
 | Body only (tf-idf, cosine) | 0.160 | 0.237 |
 | Title only | 0.176 | 0.293 |
-| Combined search | TODO | TODO |
+| Combined search | 0.356 (0.332 in cross validation) | 0.497 |
 
 Quality is the harmonic mean of Precision@5 and F1@30.
 
